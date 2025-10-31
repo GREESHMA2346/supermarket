@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Staff POS Page
+  - For store staff to sell items and checkout customers quickly
+  - Very similar layout to customer but tailored for POS
+  - Behavior implemented in /js/staff.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Staff POS | SuperMart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <header class="bg-white shadow sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Staff POS</h1>
+      <div class="flex items-center gap-3">
+        <span id="staffName" class="text-sm text-gray-600"></span>
+        <button id="logoutBtn" class="px-3 py-1 rounded bg-gray-800 text-white">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-3 items-center mb-5">
+      <input id="search" placeholder="Search products…" class="w-full md:w-72 px-3 py-2 rounded border" />
+      <select id="categoryFilter" class="px-3 py-2 rounded border">
+        <option value="all">All Categories</option>
+      </select>
+      <span class="ml-auto text-sm text-gray-600">Cart: <b id="cartCount">0</b> items · ₹<b id="cartTotal">0.00</b></span>
+    </div>
+
+    <!-- Grid + Cart -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section class="md:col-span-2">
+        <!-- Product list injected by staff.js -->
+        <div id="products" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+      </section>
+
+      <aside class="bg-white rounded-lg shadow p-4 h-max sticky top-20">
+        <h2 class="text-lg font-semibold mb-3">Cart</h2>
+        <div id="cartItems" class="space-y-2 text-sm text-gray-700"></div>
+        <div class="mt-4 flex items-center justify-between">
+          <div>Total: ₹<b id="cartTotalSide">0.00</b></div>
+          <button id="checkoutBtn" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Checkout</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/staff.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  Admin Dashboard
+  - Displays KPIs, recent orders, sales chart
+  - Provides a modal to add/edit products
+  - Behavior is driven by /js/admin.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin | SuperMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- 📊 Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i data-lucide="store" class="w-6 h-6 text-blue-600"></i>
+      <h1 class="text-xl font-semibold text-gray-800">SuperMart Admin</h1>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="adminWho"></span>
+      <button onclick="logout()" class="text-red-600 hover:underline">Logout</button>
+    </div>
+  </nav>
+
+  <main class="p-6 space-y-8">
+
+    <!-- ================= STATS ================= -->
+    <!-- High-level KPIs loaded from /admin/stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-lg shadow-md p-4"><p>Products</p><h2 id="statProducts" class="text-2xl font-bold"></h2></div>
+      <div class="bg-white rounded-lg shadow-md p-4"><p>Orders</p><h2 id="statOrders" class="text-2xl font-bold"></h2></div>
+      <div class="bg-white rounded-lg shadow-md p-4"><p>Revenue</p><h2 id="statRevenue" class="text-2xl font-bold text-green-600"></h2></div>
+      <div class="bg-white rounded-lg shadow-md p-4"><p>Low Stock</p><h2 id="statLowStock" class="text-2xl font-bold text-red-600"></h2></div>
+    </div>
+
+    <!-- ================= RECENT ORDERS ================= -->
+    <!-- Last 10 orders including item count -->
+    <div class="bg-white rounded-lg shadow-md p-4">
+      <h3 class="text-lg font-semibold mb-3">Recent Orders</h3>
+      <table class="w-full text-left">
+        <thead class="border-b">
+          <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th></tr>
+        </thead>
+        <tbody id="recentOrdersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- ================= SALES CHART ================= -->
+    <!-- Chart.js bar chart: net sales per day (7 days) -->
+    <div class="bg-white rounded-lg shadow-md p-4">
+      <h3 class="text-lg font-semibold mb-3">Sales (Last 7 Days)</h3>
+      <canvas id="salesChart" height="100"></canvas>
+    </div>
+
+    <!-- ================= PRODUCT MANAGEMENT ================= -->
+    <!-- Table shows products; modal below is used for Add/Edit -->
+    <div class="bg-white rounded-lg shadow-md p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Manage Products</h3>
+        <button onclick="openAddModal()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+          + Add Product
+        </button>
+      </div>
+
+      <table class="w-full text-left">
+        <thead class="border-b">
+          <tr>
+            <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- ================= MODAL ================= -->
+  <!-- Reused for both adding and editing products -->
+  <div id="productModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md space-y-3">
+      <h2 id="modalTitle" class="text-lg font-semibold mb-2"></h2>
+      <input type="text" id="modalName" placeholder="Name" class="w-full p-2 border rounded">
+      <input type="text" id="modalCategory" placeholder="Category" class="w-full p-2 border rounded">
+      <input type="number" id="modalPrice" placeholder="Price" class="w-full p-2 border rounded">
+      <input type="number" id="modalStock" placeholder="Stock Qty" class="w-full p-2 border rounded">
+      <div class="flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Cancel</button>
+        <button id="modalSaveBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
